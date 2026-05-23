@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dos mapas mentales PMBOK</title>
+<style>
+:root {
+  --ink:#111827;--muted:#5b6475;--bg:#f5f7fb;--brand:#0b3a66;--paper:#fff;--shadow:0 18px 50px rgba(16,24,39,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(circle at top left,#e9f4ff,#f7f9fd 55%,#fff);color:var(--ink)}
+.wrap{max-width:1450px;margin:auto;padding:26px 18px 44px}
+header{background:linear-gradient(135deg,#0b3a66,#061b31);color:white;border-radius:30px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-100px;top:-100px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:#aed4ff;font-weight:900;font-size:.76rem}
+h1{font-size:clamp(2rem,5vw,4.6rem);line-height:.96;margin:8px 0 10px;max-width:1050px}
+.lead{max-width:1000px;line-height:1.55;color:#dcecff;margin:0;font-size:1.05rem}
+.toolbar{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+button,a.btn{border:0;border-radius:999px;padding:12px 16px;background:white;color:#0b3a66;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:.18s}
+button:hover,a.btn:hover{transform:translateY(-2px)}
+button.secondary{background:rgba(255,255,255,.13);color:white;border:1px solid rgba(255,255,255,.32)}
+.map-section{margin-top:26px;background:rgba(255,255,255,.86);border:1px solid #d9e3ef;border-radius:32px;padding:24px;box-shadow:var(--shadow)}
+.section-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.section-head h2{margin:0;color:#0b3a66;font-size:clamp(1.5rem,3vw,2.2rem)}
+.section-head p{margin:6px 0 0;color:#45546a;max-width:900px;line-height:1.5}
+.map{position:relative;min-height:760px;display:grid;gap:18px;align-items:stretch}
+.map.groups{grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto}
+.map.areas{grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto auto}
+.hub{background:linear-gradient(145deg,#0b3a66,#061b31);color:white;border-radius:34px;padding:26px;text-align:center;box-shadow:0 22px 48px rgba(11,58,102,.35);z-index:3;display:grid;place-items:center}
+.groups .hub{grid-column:2/5;grid-row:2;align-self:start;min-height:170px}
+.areas .hub{grid-column:2/5;grid-row:2;align-self:center;min-height:190px}
+.hub .icon{font-size:3rem}.hub h3{font-size:clamp(1.7rem,3.5vw,3rem);line-height:1;margin:8px 0}.hub p{margin:0;color:#c9e0fa;font-weight:800}
+.card{--c:#0b3a66;background:#fff;border:2px solid var(--c);border-radius:24px;padding:16px;box-shadow:0 12px 26px rgba(16,24,39,.1);z-index:2;position:relative;display:flex;flex-direction:column;transition:.2s;min-height:230px}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 40px rgba(16,24,39,.16)}
+.card:before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--c) 7%,white);border-radius:22px;z-index:-1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{min-width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:white;font-size:1.22rem;font-weight:900}
+.card h4{margin:0;color:var(--c);font-size:1.05rem;line-height:1.16;text-transform:uppercase}
+.card p{color:#29364a;line-height:1.38;margin:8px 0;font-size:.92rem}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.tag{background:white;border:1px solid color-mix(in srgb,var(--c) 34%,#e5eaf2);color:var(--c);font-weight:900;border-radius:999px;padding:6px 8px;font-size:.72rem}
+.open{margin-top:12px;background:var(--c);color:white;box-shadow:none;width:100%;padding:10px 12px}
+.line{position:absolute;background:#bac7d6;border-radius:99px;height:4px;opacity:.85;z-index:0;transform-origin:center}
+.groups .l1{width:310px;left:13%;top:44%;transform:rotate(30deg)}.groups .l2{width:210px;left:34%;top:40%;transform:rotate(65deg)}.groups .l3{width:210px;right:34%;top:40%;transform:rotate(-65deg)}.groups .l4{width:310px;right:13%;top:44%;transform:rotate(-30deg)}.groups .l5{width:4px;height:200px;left:50%;bottom:18%;}
+.areas .l1{width:260px;left:18%;top:33%;transform:rotate(32deg)}.areas .l2{width:260px;left:36%;top:31%;transform:rotate(78deg)}.areas .l3{width:260px;right:36%;top:31%;transform:rotate(-78deg)}.areas .l4{width:260px;right:18%;top:33%;transform:rotate(-32deg)}.areas .l5{width:260px;left:19%;bottom:34%;transform:rotate(-32deg)}.areas .l6{width:260px;left:36%;bottom:32%;transform:rotate(-78deg)}.areas .l7{width:260px;right:36%;bottom:32%;transform:rotate(78deg)}.areas .l8{width:260px;right:19%;bottom:34%;transform:rotate(32deg)}.areas .l9{width:4px;height:200px;left:50%;top:12%;}.areas .l10{width:4px;height:200px;left:50%;bottom:12%;}
+.gpos1{grid-column:1;grid-row:1}.gpos2{grid-column:2;grid-row:1}.gpos3{grid-column:3;grid-row:1}.gpos4{grid-column:4;grid-row:1}.gpos5{grid-column:5;grid-row:1}
+.apos1{grid-column:1;grid-row:1}.apos2{grid-column:2;grid-row:1}.apos3{grid-column:3;grid-row:1}.apos4{grid-column:4;grid-row:1}.apos5{grid-column:5;grid-row:1}.apos6{grid-column:1;grid-row:3}.apos7{grid-column:2;grid-row:3}.apos8{grid-column:3;grid-row:3}.apos9{grid-column:4;grid-row:3}.apos10{grid-column:5;grid-row:3}
+dialog{border:0;border-radius:28px;max-width:min(1140px,94vw);width:1140px;padding:0;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog::backdrop{background:rgba(4,14,30,.62);backdrop-filter:blur(5px)}
+.mhead{background:linear-gradient(135deg,var(--m),#061b31);color:white;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mhead h2{margin:0;font-size:clamp(1.35rem,3vw,2.1rem)}.mhead p{margin:6px 0 0;color:#e3f0ff}.close{background:rgba(255,255,255,.16);color:white;border:1px solid rgba(255,255,255,.34);box-shadow:none}
+.mbody{padding:22px;max-height:72vh;overflow:auto}
+.twobox{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid #dce5ef;border-radius:18px;background:#fbfdff;padding:16px}.box h3{margin:0 0 8px;color:var(--m)}.box p{margin:0;line-height:1.48;color:#35445a}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;border:1px solid #dce5ef;border-radius:18px;overflow:hidden;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #e5ecf5}th{background:#f0f5fb;color:#203047}tr:last-child td{border-bottom:0}td:first-child{font-weight:900;color:#111827;width:26%}td:nth-child(2){font-weight:900;color:var(--m);width:18%}
+footer{text-align:center;color:#6b7586;font-weight:800;margin-top:22px}
+@media(max-width:1100px){.map.groups,.map.areas{display:block;min-height:auto}.card,.hub{margin:14px 0}.line{display:none}.twobox{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:16px 10px 34px}header,.map-section{border-radius:22px;padding:18px}}
+@media print{.toolbar,.open,dialog{display:none!important}body{background:white}header,.map-section{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Actividad de autoaprendizaje</div>
+  <h1>Dos mapas mentales interactivos del PMBOK</h1>
+  <p class="lead">Mapa 1: grupos de procesos. Mapa 2: áreas de conocimiento. Cada tarjeta se abre para mostrar áreas, tareas y datos o información considerada.</p>
+  <div class="toolbar">
+    <a href="#mapa1" class="btn">Ir al mapa 1</a>
+    <a href="#mapa2" class="btn">Ir al mapa 2</a>
+    <button class="secondary" onclick="window.print()">Imprimir / guardar PDF</button>
+  </div>
+</header>
+
+<section class="map-section" id="mapa1">
+  <div class="section-head">
+    <div><h2>Mapa mental 1: Grupos de procesos</h2><p>Basado en la imagen superior: Inicio, Planificación, Ejecución, Monitoreo y Control, y Cierre.</p></div>
+    <button id="openGroups">Ver contenido completo</button>
+  </div>
+  <div class="map groups" id="groupMap">
+    <div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="line l4"></div><div class="line l5"></div>
+    <section class="hub"><div><div class="icon">📘</div><h3>PMBOK<br>Grupos de procesos</h3><p>Haz clic en cada grupo.</p></div></section>
+  </div>
+</section>
+
+<section class="map-section" id="mapa2">
+  <div class="section-head">
+    <div><h2>Mapa mental 2: Áreas de conocimiento</h2><p>Basado en la imagen lateral: las 10 áreas de conocimiento del PMBOK.</p></div>
+    <button id="openAreas">Ver contenido completo</button>
+  </div>
+  <div class="map areas" id="areaMap">
+    <div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="line l4"></div><div class="line l5"></div>
+    <div class="line l6"></div><div class="line l7"></div><div class="line l8"></div><div class="line l9"></div><div class="line l10"></div>
+    <section class="hub"><div><div class="icon">🧠</div><h3>PMBOK<br>Áreas de conocimiento</h3><p>Haz clic en cada área.</p></div></section>
+  </div>
+</section>
+
+<footer>DENILSON ASIS SAAVEDRA MAMANI 7A.</footer>
+</div>
+
+<dialog id="modal">
+  <div class="mhead">
+    <div><h2 id="modalTitle"></h2><p id="modalSummary"></p></div>
+    <button class="close" id="closeModal">Cerrar</button>
+  </div>
+  <div class="mbody" id="modalBody"></div>
+</dialog>
+
+<script>
+const processGroups = {"inicio": {"num": 1, "title": "Grupo de Procesos de Inicio", "color": "#4f8737", "summary": "Define y autoriza formalmente el proyecto o una fase.", "areas": "Integración, Interesados.", "data": "Objetivos, justificación, alcance inicial, patrocinador, interesados principales, riesgos generales y autorización del proyecto.", "tasks": [["Gestión de la integración", "Desarrollar el Acta de Constitución del Proyecto", "Objetivos, justificación, alcance inicial, presupuesto estimado, cronograma preliminar, riesgos generales, patrocinador y director del proyecto."], ["Gestión de los interesados", "Identificar a los Interesados", "Personas, grupos u organizaciones afectadas, expectativas, influencia, intereses, necesidades de comunicación e impacto posible."]]}, "planificacion": {"num": 2, "title": "Grupo de Procesos de Planificación", "color": "#2cb3e8", "summary": "Define el plan completo para ejecutar, controlar y cerrar el proyecto.", "areas": "Integración, Alcance, Cronograma, Costos, Calidad, Recursos, Comunicaciones, Riesgos, Adquisiciones, Interesados.", "data": "Requisitos, alcance, EDT/WBS, actividades, cronograma, costos, presupuesto, estándares de calidad, recursos, comunicaciones, riesgos, adquisiciones e interesados.", "tasks": [["Integración", "Desarrollar el Plan para la Dirección del Proyecto", "Planes subsidiarios, líneas base de alcance, cronograma y costos, metodología, supuestos, restricciones y criterios de control."], ["Interesados", "Planificar el Involucramiento de los Interesados", "Expectativas, nivel actual y deseado de participación, estrategias de comunicación y acciones para mantener compromiso."], ["Alcance", "Planificar la Gestión del Alcance", "Procedimientos para definir, validar y controlar el alcance, roles, criterios de aceptación y formato de documentación."], ["Alcance", "Recopilar Requisitos", "Necesidades de clientes e interesados, expectativas, restricciones, supuestos, requisitos funcionales y criterios de aceptación."], ["Alcance", "Definir el Alcance", "Descripción detallada del producto o servicio, entregables, límites, exclusiones, restricciones y supuestos."], ["Alcance", "Crear la EDT/WBS", "Descomposición del trabajo, entregables, paquetes de trabajo, diccionario de la EDT y estructura jerárquica."], ["Cronograma", "Planificar la Gestión del Cronograma", "Método para elaborar y controlar el cronograma, unidades de medida, herramientas, reglas de actualización y umbrales."], ["Cronograma", "Definir las Actividades", "Lista de actividades necesarias para producir entregables, hitos y atributos de actividades."], ["Cronograma", "Secuenciar las Actividades", "Dependencias, relaciones lógicas, adelantos, retrasos, restricciones y orden de ejecución."], ["Cronograma", "Estimar la Duración de las Actividades", "Recursos disponibles, productividad, experiencia previa, complejidad, calendarios y restricciones de tiempo."], ["Cronograma", "Desarrollar el Cronograma", "Fechas de inicio y fin, ruta crítica, hitos, dependencias, calendario y línea base del cronograma."], ["Recursos", "Planificar la Gestión de Recursos", "Roles, responsabilidades, organigrama, competencias, recursos físicos, reglas de gestión del equipo y capacitación."], ["Recursos", "Estimar los Recursos de las Actividades", "Cantidad y tipo de personas, equipos, materiales, instalaciones y suministros requeridos por actividad."], ["Calidad", "Planificar la Gestión de la Calidad", "Normas de calidad, métricas, criterios de aceptación, procedimientos de aseguramiento y control."], ["Adquisiciones", "Planificar la Gestión de las Adquisiciones", "Productos o servicios a comprar, proveedores, criterios de selección, tipos de contrato, condiciones y estrategia de compra."], ["Comunicaciones", "Planificar la Gestión de las Comunicaciones", "Necesidades de información, canales, frecuencia, responsables, formatos de reportes y destinatarios."], ["Costos", "Planificar la Gestión de los Costos", "Métodos para estimar, presupuestar y controlar costos, unidades de medida, reglas de medición y umbrales."], ["Riesgos", "Planificar la Gestión de los Riesgos", "Metodología, categorías, roles, presupuesto, matriz de probabilidad e impacto y frecuencia de seguimiento."], ["Riesgos", "Identificar los Riesgos", "Amenazas, oportunidades, causas, consecuencias, disparadores, responsables y registro de riesgos."], ["Riesgos", "Realizar el Análisis Cualitativo de Riesgos", "Probabilidad, impacto, prioridad, urgencia, matriz de riesgos y evaluación subjetiva."], ["Riesgos", "Realizar el Análisis Cuantitativo de Riesgos", "Datos numéricos, simulaciones, impacto financiero, impacto en cronograma y reservas."], ["Riesgos", "Planificar la Respuesta a los Riesgos", "Estrategias para evitar, mitigar, transferir, aceptar, explotar, mejorar o compartir riesgos."], ["Costos", "Estimar los Costos", "Costos de recursos humanos, materiales, equipos, servicios, reservas, contingencias y datos históricos."], ["Costos", "Determinar el Presupuesto", "Suma de costos estimados, línea base de costos, reservas de gestión, flujo de caja y necesidades de financiamiento."]]}, "ejecucion": {"num": 3, "title": "Grupo de Procesos de Ejecución", "color": "#af0b0b", "summary": "Realiza el trabajo planificado para producir los entregables.", "areas": "Integración, Calidad, Recursos, Comunicaciones, Riesgos, Adquisiciones, Interesados.", "data": "Entregables, desempeño, calidad, equipo, recursos, comunicaciones, proveedores, contratos, respuestas a riesgos e interesados.", "tasks": [["Integración", "Dirigir y Gestionar el Trabajo del Proyecto", "Plan del proyecto, entregables, solicitudes de cambio, acciones correctivas, recursos asignados y datos de desempeño."], ["Integración", "Gestionar el Conocimiento del Proyecto", "Lecciones aprendidas, experiencias del equipo, conocimiento organizacional, documentos históricos y buenas prácticas."], ["Interesados", "Gestionar el Involucramiento de los Interesados", "Expectativas, conflictos, necesidades de información, retroalimentación y participación activa."], ["Recursos", "Adquirir Recursos", "Disponibilidad de personal, equipos, materiales, presupuesto, proveedores y criterios de asignación."], ["Recursos", "Desarrollar el Equipo", "Competencias, capacitación, motivación, colaboración, integración y desempeño del equipo."], ["Recursos", "Dirigir al Equipo", "Asignación de tareas, liderazgo, retroalimentación, resolución de conflictos y desempeño individual."], ["Comunicaciones", "Gestionar las Comunicaciones", "Informes, reuniones, mensajes, reportes de avance, distribución de información y evidencias."], ["Adquisiciones", "Efectuar las Adquisiciones", "Propuestas de proveedores, negociaciones, contratos, criterios de evaluación y selección de proveedores."], ["Calidad", "Gestionar la Calidad", "Auditorías, estándares, mejoras de procesos, resultados de pruebas y acciones preventivas."], ["Riesgos", "Implementar la Respuesta a los Riesgos", "Planes de respuesta, responsables, acciones preventivas, planes de contingencia y seguimiento."]]}, "monitoreo": {"num": 4, "title": "Grupo de Procesos de Monitoreo y Control", "color": "#086515", "summary": "Mide el desempeño, controla cambios y corrige desviaciones.", "areas": "Integración, Alcance, Cronograma, Costos, Calidad, Recursos, Comunicaciones, Riesgos, Adquisiciones, Interesados.", "data": "Avance real, indicadores, desviaciones, cambios, validación del alcance, costos, cronograma, calidad, recursos, riesgos, adquisiciones e interesados.", "tasks": [["Integración", "Monitorear y Controlar el Trabajo del Proyecto", "Indicadores de desempeño, informes de avance, desviaciones, pronósticos, problemas y acciones correctivas."], ["Integración", "Realizar el Control Integrado de Cambios", "Solicitudes de cambio, impacto en alcance, tiempo, costo, calidad, riesgos y aprobación o rechazo de cambios."], ["Interesados", "Monitorear el Involucramiento de los Interesados", "Nivel de participación, satisfacción, conflictos, cambios en expectativas y efectividad de estrategias."], ["Cronograma", "Controlar el Cronograma", "Avance real, fechas planificadas, retrasos, variaciones, ruta crítica y acciones correctivas."], ["Costos", "Controlar los Costos", "Presupuesto aprobado, costos reales, variaciones, valor ganado, pronósticos y acciones correctivas."], ["Comunicaciones", "Monitorear las Comunicaciones", "Efectividad de la comunicación, recepción de información, satisfacción de interesados y ajustes necesarios."], ["Riesgos", "Monitorear los Riesgos", "Riesgos nuevos, riesgos cerrados, efectividad de respuestas y cambios en probabilidad o impacto."], ["Calidad", "Controlar la Calidad", "Inspecciones, pruebas, métricas, defectos encontrados, resultados de control y acciones correctivas."], ["Recursos", "Controlar los Recursos", "Uso real de recursos, disponibilidad, rendimiento, necesidades adicionales y ajustes."], ["Alcance", "Validar el Alcance", "Entregables terminados, criterios de aceptación, revisión del cliente, aprobación formal y observaciones."], ["Alcance", "Controlar el Alcance", "Cambios solicitados, línea base del alcance, variaciones, estado de requisitos y actualizaciones."], ["Adquisiciones", "Controlar las Adquisiciones", "Cumplimiento de contratos, desempeño de proveedores, pagos, entregas, reclamos y cambios contractuales."]]}, "cierre": {"num": 5, "title": "Grupo de Procesos de Cierre", "color": "#878873", "summary": "Formaliza la finalización del proyecto o fase.", "areas": "Integración.", "data": "Aceptación de entregables, informe final, documentación, liberación de recursos, cierre de contratos y lecciones aprendidas.", "tasks": [["Integración", "Cerrar el Proyecto o Fase", "Entregables aceptados, informes finales, documentación, liberación de recursos, cierre de contratos, satisfacción de interesados y lecciones aprendidas."]]}};
+const knowledgeAreas = {"integracion": {"num": 1, "title": "Gestión de la integración del proyecto", "color": "#333333", "summary": "Coordina todos los elementos del proyecto.", "groups": ["Inicio", "Planificación", "Ejecución", "Monitoreo y Control", "Cierre"], "data": "Acta de constitución, plan para la dirección, entregables, conocimiento, cambios, desempeño, informe final y lecciones aprendidas."}, "alcance": {"num": 2, "title": "Gestión del alcance del proyecto", "color": "#ffc928", "summary": "Define qué incluye y qué no incluye el proyecto.", "groups": ["Planificación", "Monitoreo y Control"], "data": "Requisitos, enunciado del alcance, EDT/WBS, entregables, criterios de aceptación, validación y control de cambios del alcance."}, "cronograma": {"num": 3, "title": "Gestión de cronograma del proyecto", "color": "#005987", "summary": "Organiza tiempos, actividades y fechas.", "groups": ["Planificación", "Monitoreo y Control"], "data": "Actividades, dependencias, duración, hitos, ruta crítica, calendario, línea base y variaciones del cronograma."}, "costos": {"num": 4, "title": "Gestión de los costos del proyecto", "color": "#748cff", "summary": "Estima, presupuesta y controla el dinero del proyecto.", "groups": ["Planificación", "Monitoreo y Control"], "data": "Estimaciones, presupuesto, línea base de costos, costos reales, variaciones, valor ganado y pronósticos."}, "calidad": {"num": 5, "title": "Gestión de la calidad del proyecto", "color": "#c94d82", "summary": "Asegura que los entregables cumplan requisitos y estándares.", "groups": ["Planificación", "Ejecución", "Monitoreo y Control"], "data": "Normas, métricas, criterios de aceptación, auditorías, pruebas, defectos, resultados de inspección y acciones correctivas."}, "recursos": {"num": 6, "title": "Gestión de los recursos del proyecto", "color": "#8a5728", "summary": "Administra personas, equipos, materiales y recursos físicos.", "groups": ["Planificación", "Ejecución", "Monitoreo y Control"], "data": "Roles, responsabilidades, organigrama, competencias, recursos requeridos, disponibilidad, desempeño del equipo y uso real de recursos."}, "comunicaciones": {"num": 7, "title": "Gestión de las comunicaciones del proyecto", "color": "#4e9ad4", "summary": "Gestiona el flujo de información del proyecto.", "groups": ["Planificación", "Ejecución", "Monitoreo y Control"], "data": "Necesidades de información, canales, frecuencia, responsables, informes, reuniones, mensajes y efectividad de la comunicación."}, "riesgos": {"num": 8, "title": "Gestión de los riesgos el proyecto", "color": "#ff873d", "summary": "Identifica amenazas y oportunidades del proyecto.", "groups": ["Planificación", "Ejecución", "Monitoreo y Control"], "data": "Registro de riesgos, causas, probabilidad, impacto, análisis cualitativo y cuantitativo, respuestas, contingencias y seguimiento."}, "adquisiciones": {"num": 9, "title": "Gestión de adquisiciones del proyecto", "color": "#00a878", "summary": "Gestiona compras, contratos y proveedores.", "groups": ["Planificación", "Ejecución", "Monitoreo y Control"], "data": "Bienes o servicios a comprar, proveedores, propuestas, contratos, criterios de selección, entregas, pagos y desempeño contractual."}, "interesados": {"num": 10, "title": "Gestión de los interesados del proyecto", "color": "#3f2aa5", "summary": "Identifica y gestiona expectativas e influencia de los interesados.", "groups": ["Inicio", "Planificación", "Ejecución", "Monitoreo y Control"], "data": "Registro de interesados, expectativas, influencia, nivel de participación, estrategias de comunicación, satisfacción y conflictos."}};
+
+function tagsFromList(list) {
+  return list.split(',').slice(0,4).map(x=>`<span class="tag">${x.trim().replace('.', '')}</span>`).join('');
+}
+
+function makeGroupCards() {
+  const map = document.getElementById('groupMap');
+  Object.entries(processGroups).forEach(([key,g], idx) => {
+    const card = document.createElement('article');
+    card.className = 'card gpos' + (idx+1);
+    card.style.setProperty('--c', g.color);
+    card.innerHTML = `<div class="top"><div class="num">${g.num}</div><h4>${g.title}</h4></div>
+      <p>${g.summary}</p>
+      <p><strong>Áreas:</strong> ${g.areas}</p>
+      <div class="tags">${tagsFromList(g.areas)}</div>
+      <button class="open" data-type="group" data-key="${key}">Ver tareas y datos</button>`;
+    map.appendChild(card);
+  });
+}
+
+function makeAreaCards() {
+  const map = document.getElementById('areaMap');
+  Object.entries(knowledgeAreas).forEach(([key,a], idx) => {
+    const card = document.createElement('article');
+    card.className = 'card apos' + (idx+1);
+    card.style.setProperty('--c', a.color);
+    card.innerHTML = `<div class="top"><div class="num">${a.num}</div><h4>${a.title}</h4></div>
+      <p>${a.summary}</p>
+      <p><strong>Grupos:</strong> ${a.groups.join(', ')}</p>
+      <div class="tags">${a.groups.slice(0,4).map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      <button class="open" data-type="area" data-key="${key}">Ver detalle</button>`;
+    map.appendChild(card);
+  });
+}
+
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalSummary = document.getElementById('modalSummary');
+const modalBody = document.getElementById('modalBody');
+document.getElementById('closeModal').onclick = () => modal.close();
+
+function groupDetail(g) {
+  return `<div class="twobox">
+    <div class="box"><h3>Áreas de conocimiento que se consideran</h3><p>${g.areas}</p></div>
+    <div class="box"><h3>Datos o información que se considera</h3><p>${g.data}</p></div>
+  </div>
+  <table><thead><tr><th>Área</th><th>Tarea / proceso</th><th>Datos o información considerada</th></tr></thead>
+  <tbody>${g.tasks.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function areaDetail(a) {
+  return `<div class="twobox">
+    <div class="box"><h3>Grupos de procesos donde participa</h3><p>${a.groups.join(', ')}</p></div>
+    <div class="box"><h3>Datos o información que se considera</h3><p>${a.data}</p></div>
+  </div>
+  <table><thead><tr><th>Grupo de proceso</th><th>Área de conocimiento</th><th>Datos o información considerada</th></tr></thead>
+  <tbody>${a.groups.map(g=>`<tr><td>${g}</td><td>${a.title}</td><td>${a.data}</td></tr>`).join('')}</tbody></table>`;
+}
+
+document.addEventListener('click', e => {
+  if(!e.target.dataset.key) return;
+  const type = e.target.dataset.type;
+  const key = e.target.dataset.key;
+  const item = type === 'group' ? processGroups[key] : knowledgeAreas[key];
+  modal.style.setProperty('--m', item.color);
+  modalTitle.textContent = item.title;
+  modalSummary.textContent = item.summary;
+  modalBody.innerHTML = type === 'group' ? groupDetail(item) : areaDetail(item);
+  modal.showModal();
+});
+
+document.getElementById('openGroups').onclick = () => {
+  modal.style.setProperty('--m', '#0b3a66');
+  modalTitle.textContent = 'Mapa 1: contenido completo por grupos de procesos';
+  modalSummary.textContent = 'Áreas de conocimiento, tareas y datos considerados.';
+  modalBody.innerHTML = Object.values(processGroups).map(g => `<section class="box" style="border-color:${g.color};margin-bottom:18px"><h3 style="color:${g.color}">${g.title}</h3>${groupDetail(g)}</section>`).join('');
+  modal.showModal();
+};
+
+document.getElementById('openAreas').onclick = () => {
+  modal.style.setProperty('--m', '#0b3a66');
+  modalTitle.textContent = 'Mapa 2: contenido completo por áreas de conocimiento';
+  modalSummary.textContent = 'Las 10 áreas con grupos de proceso y datos considerados.';
+  modalBody.innerHTML = Object.values(knowledgeAreas).map(a => `<section class="box" style="border-color:${a.color};margin-bottom:18px"><h3 style="color:${a.color}">${a.num}. ${a.title}</h3>${areaDetail(a)}</section>`).join('');
+  modal.showModal();
+};
+
+makeGroupCards();
+makeAreaCards();
+</script>
+</body>
+</html>
